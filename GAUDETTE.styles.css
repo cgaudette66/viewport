@@ -83,7 +83,11 @@ table {
 /* --------------- BEGIN USER PREFERS DARK COLOR SCHEME QUERY --------------- */
 
 /* CHANGE THE BODY'S BACKGROUND COLOR TO THE DARK GRAY IF THE USER PREFERS DARK MODE */
-
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: var(--dark-gray);
+    }
+}
 /* --------------- END USER PREFERS DARK COLOR SCHEME QUERY --------------- */
 
 
@@ -141,12 +145,14 @@ footer .icon{
 
 /* ----- HANDLE PREFERS REDUCED MOTION FOR THE ICON ANIMATIONS ----- */
 /* --------------- BEGIN USER PREFERS REDUCED MOTION QUERY --------------- */
+@media (prefers-reduced-motion: reduce) {
     @-webkit-keyframes icon-animation {
         0% { font-variation-settings: "TIME" 1; }
     }
     @keyframes icon-animation {
         0% { font-variation-settings: "TIME" 1; }
     }
+}
 /* --------------- END USER PREFERS REDUCED MOTION QUERY --------------- */
 
 
@@ -181,20 +187,22 @@ section{
 }
 
 /* ---------- EXTRA SMALL SCREEN STYLES ---------- */
-header, footer{
-    background-color: var(--pink);
-    color: var(--white);
-}
+@media only screen and (max-width: 595px) {
+    header, footer{
+        background-color: var(--pink);
+        color: var(--white);
+    }
 
-section{
-    background-color: var(--red);
-    color: var(--light-gray);
-}
+    section{
+        background-color: var(--red);
+        color: var(--light-gray);
+    }
 
-img{
-    margin: 0.75em 0.75em 0.75em 0;
-    display: inline;
-    float: left;
+    img{
+        margin: 0.75em 0.75em 0.75em 0;
+        display: inline;
+        float: left;
+    }
 }
 
 
@@ -308,10 +316,12 @@ img{
 
 /* ---------- ADJUSTING RESPONSIVE IMAGE SIZE ---------- */
 /* --------------- BEGIN RESPONSIVE IMAGE ADJUST SIZES --------------- */
-    /* img{
+@media screen and (max-width: 300px){
+    img{
         width: 300px;
         max-width: 300px;
-    } */
+    }
+}
 /* --------------- END RESPONSIVE IMAGE ADJUST SIZES --------------- */
 
 
